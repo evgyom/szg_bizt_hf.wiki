@@ -1,3 +1,0 @@
-# Üdvözlünk a házifeladat Wikijén!
-
-
