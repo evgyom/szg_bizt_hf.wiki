@@ -1,1 +1,1 @@
-Welcome to the szg_bizt_hf wiki!
+# Üdvözlünk a házifeladatunk Wikijén
