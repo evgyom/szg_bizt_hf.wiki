@@ -13,6 +13,30 @@ Amennyiben a bejelentkezett felhasználó „User” jogosultságokkal rendelkez
 Amennyiben a bejelentkezett felhasználó „Admin” jogosultságokkal rendelkezik, úgy bármely másik felhasználó adatait, valamint „Admin” státuszát és egyenlegét módosítani tudja. Emellett lehetősége van bármelyik felhasználót törölni a rendszerből. 
 Amikor egy felhasználó törlésre kerül, az összes CAFF fájlja, valamint kommentjei is törlődnek.
 
+## CAFF feltöltés:
+A bejelentkezett felhasználó vagy admin fel tud tölteni a CAFFStore-ba CAFF-ot. Meg tudja adni a fájl nevét, árát és fel tudja tölteni magát a fájlt. A beírt árat validálja az oldal, hogy ne lehessen negatív árat megadni. A natív parser segítségével ellenőrizzük, hogy a fájl helyes és biztonságos. Ha ez teljesül, akkor a fájl bekerül az adatbázisba a beírt adatokkal.
+
+## CAFF vásárlás:
+  A bejelentkezett felhasználó vagy admin meg tudja venni a feltöltött CAFF-okat, ha van elég pénze rá. Ez azt jelenti, hogy le tudja tölteni a kért CAFF fájlt, amiért cserébe levonódik az egyenlegéről a CAFF-hoz tartozó ár.
+
+CAFF részletes nézet:
+  A feltöltött CAFF-oknak van részletes nézet oldala, ahol megtalálható róluk a preview git, valamint az összes adatuk és a hozzájuk írt kommentek. Ezt az oldalt csak bejelentkezett felhasználók vagy adminok tudják megnyitni, valamint ők tudnak új kommentet írni hozzá, ami bekerül az adatbázisba.
+
+CAFF szerkesztés:
+  A bejelentkezett felhasználó tudja szerkeszteni a saját maga által feltöltött CAFF-okat: Módosíthatja a címet és az árat. 
+  A bejelentkezett admin tudja szerkeszteni az összes felhasználó által feltöltött CAFF-okat: Módosíthatja a címet és az árat. 
+  
+CAFF törlés:
+  A bejelentkezett felhasználó tudja törölni a saját maga által feltöltött CAFF-okat.
+  A bejelentkezett admin tudja törölni az összes felhasználó által feltöltött CAFF-okat.
+
+User törlés:
+  A bejelentkezett felhasználó tudja törölni a saját account-ját.
+  A bejelentkezett admin tudja törölni az összes felhasználó account-ját.
+
+User készítés:
+  A bejelentkezett admin tud új felhasználói account-ot létrehozni, ehhez beállítani a felhasználónevet, e-mail címet, jelszót és egyenleget.
+
 # Deployment és használat:
 
 A git repo „pullolása”, valamint a szükséges függőségek (requirements.txt) telepítése után az „init_db.py” fájlt futtatva incializálhatjuk a rendszer adatbázisát. Ez létrehozza az „Admin” valamint „User” jogosultságokat, valamint létrehoz egy admin felhasználót a következő adatokkal: username:admin, email:admin, password:admin. Ezután az „app.py”-t futtatva Pythonban elindíthatjuk debug WSGI szerveren az alkalmazást (default: localhost:5000), így  elérhetjük a rendszert, a default admin fiók segítségével (melynek adatait ajánlott lokális hálózaton indítva a rendszert megváltoztatni) tetszőlegesen sok további „User” és „Admin” felhasználót hozzáadhatunk. Amennyiben production környezetben kívánjuk installálni a rendszert, a „prod.py” fájlt futtatva a „waitress” WSGI szerveren futtathtjuk a rendszert. megjegyzendő, hogy ez alapból nem nyújt TLS szolgáltatást, így valamilyen „klasszikus” webszerver mögé deployolva, „reverse proxy” elrendezésben célszerű az alklamazást hostolni.
