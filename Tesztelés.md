@@ -55,11 +55,13 @@ Az egyes teszteseteknél vizsgáltuk, hogy az egyes route-ok a felhasználótíp
 
 ## A rendszer manuális tesztelése
 
-A rendszer manuális tesztelése közben súlyos hibákkal nem találkoztunk, inkább csak kényelmetlen helyzetekkel. Az egyik, hogy az _About_ oldalra bár van link, az üres, a másik pedig, hogy  a CAFF-ok keresése csak egész névre történik (teház ha van egy CAFF1234 nevű CAFF a boltban és mi "1234"-re keresünk, azt nem fogja megtalálni).
+A rendszer manuális tesztelése közben súlyos hibákkal nem találkoztunk, inkább csak kényelmetlen helyzetekkel. Az egyik, hogy az _About_ oldalra bár van link, az üres, a másik pedig, hogy  a CAFF-ok keresése csak egész névre történik (tehát ha van egy CAFF1234 nevű CAFF a boltban és mi "1234"-re keresünk, azt nem fogja megtalálni).
 
 # Biztonsági tesztelés
 
 ## Code Review
+
+A fejlesztés közben figyelemmel kísértük a csapattársaink által feltöltött kódot. Amennyiben vagy mi vagy az általunk használt IDE észrevett valamit, ami szembe ment a kódolási konvenciókkal, azt jeleztük és / vagy javítottuk
 
 ## Google Python Style Guide konvenciók követése
 
