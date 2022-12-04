@@ -53,6 +53,8 @@ A backendet egy `pytest` alapú megoldással teszteltük. Háromféle kiinulási
 
 Az egyes teszteseteknél vizsgáltuk, hogy az egyes route-ok a felhasználótípusnak megfelelő működést váltják-e ki.
 
+Minden felhasználótípusra (be nem jelentkezett, "normál" felhasználó, admin) vannak teszteink, melyek vizsgálják, hogy az adott felhasználó csak a typusa szerinti helyeket éri el, illetve, hogy működik mindenkinek a ki- és bejelentkezés is.
+
 ## A rendszer manuális tesztelése
 
 A rendszer manuális tesztelése közben súlyos hibákkal nem találkoztunk, inkább csak kényelmetlen helyzetekkel. Az egyik, hogy az _About_ oldalra bár van link, az üres, a másik pedig, hogy  a CAFF-ok keresése csak egész névre történik (tehát ha van egy CAFF1234 nevű CAFF a boltban és mi "1234"-re keresünk, azt nem fogja megtalálni).
