@@ -1,7 +1,20 @@
 # Felhasznált technológiák
 
-Flask, etc
+A webalkalmazásunkat a Flask webes framework segítségével valósítottuk meg. Ez egy microframework a Python nyelvhez, mely egy igen egyszerűn használható backend komponenst, valaminnt egy Jinja2 nevű template engine-t, amellyel HTML template alapú felhasználói interfészt hozhatunk létre. Ebben az alkalmazásban is ez a megoldás került felhasználásra, azaz a „frontend” szerver oldalon „renderelt” HTML valamint a Bootstrap CSS-framework használatával épül fel.  A feladat jellegéből adódóan szükség volt valamilyen adatbázis megoldásra, erre a feladatra, egy egyszerű SQlite adatbázist használtunk az SQLAlchemy Pythonos ORM megoldáson kereszül. Ennek segítségével Pythonos osztályok formájában definiálhatjuk az adatbázisunk sémáit, valamint kapcsolatait, majd a használni kívánt adatbázis motort megadva ezek létrehozásra is kerülnek. Az adatbázist ezután Python objektumok, valamint tagfüggvények segítségével érhetjük el. Ez a megoldás azért előnyös, mivel így a háttérben működő adatbázis lényegében a kód módosítása nélkül szinte tetszőlegesen megadható. (Megjegyzendő, hogy ez a megoldás a működési elvéből adódóan „immunis” az SQL injection típusú támadásokra) A beviteli mezők kezelését a WTForms library használatával végeztük, ezzel igen könnyen validálhatjuk az adott szempontok szerint a felhasználói bemeneteket. A belépést, valamint a session kezelést pedig a Flask-Login könyvtár használatával implementáltuk. A felhasználói jogosultságok kezelelése a feladat egyszerűsége miatt külső könyvtárak használata nélkül, egy megfelelő adatbázis tábla segítségével került megvalósításra.
 
 # Rendszerterv
 
-lorem ipsum
+## Regisztráció:
+Lehetőség van felhasználónév, e-mail cím, valamint jelszó megadásával regisztrálni. Ekkor az felhasználónév, valamint e-mail cím egyedisége ellenőrzésre kerül, valamint a jelszó hossza és összetétele is validálásra kerül. Amennyiben ez sikeres, úgy a felhasználó rögzítésre kerül az adatbázisban. A jelszó bcrypt algoritmussal hashelve (és saltolva) kerül eltárolásra.
+## Bejelentkezés:
+A beírt username és jelszó hash ellenőrzése ellenőrzésre kerül (bcrypt megfelelő függvényét használva), ezután Flask-Login-al megtörténik a bejelentkezés.
+## Felhasználói adatok megváltoztatása:
+Amennyiben a bejelentkezett felhasználó „User” jogosultságokkal rendelkezik, úgy a regisztrációhoz hasonló módon lehetősége van az adatainak (username, e-mail, password) változtatására, valamint fiókja törlésére. Ez ellenőrzésre kerül, hogy valóban a saját adatait próbálja módosítani a felhasználó.
+Amennyiben a bejelentkezett felhasználó „Admin” jogosultságokkal rendelkezik, úgy bármely másik felhasználó adatait, valamint „Admin” státuszát és egyenlegét módosítani tudja. Emellett lehetősége van bármelyik felhasználót törölni a rendszerből. 
+Amikor egy felhasználó törlésre kerül, az összes CAFF fájlja, valamint kommentjei is törlődnek.
+
+# Deployment és használat:
+
+A git repo „pullolása”, valamint a szükséges függőségek (requirements.txt) telepítése után az „init_db.py” fájlt futtatva incializálhatjuk a rendszer adatbázisát. Ez létrehozza az „Admin” valamint „User” jogosultságokat, valamint létrehoz egy admin felhasználót a következő adatokkal: username:admin, email:admin, password:admin. Ezután az „app.py”-t futtatva Pythonban elindíthatjuk debug WSGI szerveren az alkalmazást (default: localhost:5000), így  elérhetjük a rendszert, a default admin fiók segítségével (melynek adatait ajánlott lokális hálózaton indítva a rendszert megváltoztatni) tetszőlegesen sok további „User” és „Admin” felhasználót hozzáadhatunk. Amennyiben production környezetben kívánjuk installálni a rendszert, a „prod.py” fájlt futtatva a „waitress” WSGI szerveren futtathtjuk a rendszert. megjegyzendő, hogy ez alapból nem nyújt TLS szolgáltatást, így valamilyen „klasszikus” webszerver mögé deployolva, „reverse proxy” elrendezésben célszerű az alklamazást hostolni.
+Az alkalmazás Windows operációs rendszerre lett fejlesztve, így a használatához Windowsos környezet erősen ajánlott.
+
