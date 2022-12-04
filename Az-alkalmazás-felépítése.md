@@ -19,22 +19,22 @@ A bejelentkezett felhasználó vagy admin fel tud tölteni a CAFFStore-ba CAFF-o
 ## CAFF vásárlás:
   A bejelentkezett felhasználó vagy admin meg tudja venni a feltöltött CAFF-okat, ha van elég pénze rá. Ez azt jelenti, hogy le tudja tölteni a kért CAFF fájlt, amiért cserébe levonódik az egyenlegéről a CAFF-hoz tartozó ár.
 
-CAFF részletes nézet:
+## CAFF részletes nézet:
   A feltöltött CAFF-oknak van részletes nézet oldala, ahol megtalálható róluk a preview git, valamint az összes adatuk és a hozzájuk írt kommentek. Ezt az oldalt csak bejelentkezett felhasználók vagy adminok tudják megnyitni, valamint ők tudnak új kommentet írni hozzá, ami bekerül az adatbázisba.
 
-CAFF szerkesztés:
+## CAFF szerkesztés:
   A bejelentkezett felhasználó tudja szerkeszteni a saját maga által feltöltött CAFF-okat: Módosíthatja a címet és az árat. 
   A bejelentkezett admin tudja szerkeszteni az összes felhasználó által feltöltött CAFF-okat: Módosíthatja a címet és az árat. 
   
-CAFF törlés:
+## CAFF törlés:
   A bejelentkezett felhasználó tudja törölni a saját maga által feltöltött CAFF-okat.
   A bejelentkezett admin tudja törölni az összes felhasználó által feltöltött CAFF-okat.
 
-User törlés:
+## User törlés:
   A bejelentkezett felhasználó tudja törölni a saját account-ját.
   A bejelentkezett admin tudja törölni az összes felhasználó account-ját.
 
-User készítés:
+## User készítés:
   A bejelentkezett admin tud új felhasználói account-ot létrehozni, ehhez beállítani a felhasználónevet, e-mail címet, jelszót és egyenleget.
 
 # Deployment és használat:
