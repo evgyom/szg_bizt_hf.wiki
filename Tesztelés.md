@@ -92,8 +92,11 @@ Az alábbi táblázat mutatja az egyes iterációk részleteit. Az első két it
 ### Zed Attack Proxy pentest tool (ZAP)
 
 Tesztelést végeztünk a ZAP eszközzel is. Ez kezdetben egy magas és három közepes szintű riasztást adott.
+
 ![Kezdeti állapot ZAP-ben](https://github.com/evgyom/szg_bizt_hf/blob/caffstore/figures/zap_initial.png)
+
 A problémák elhárításával a riasztási szint szerinti sorrendben haladtunk. Elsődleges volt az _external redirect_ probléma megoldása, mely azt jelzi, hogy egy támadó készíthet olyan linket, mely segítségével a felhasználó a támadó által kívánt weboldalra terelhető. Például ha valaki a "https://127.0.0.1:5000/login?next=http%3A%2F%2Fgoogle.com" hivatkozásra kattint (és még nincs bejelentkezve), akkor bejelentkezés után nem a CAFF Store felületén, hanem a Google-n találja magát. Ez a támadás a ZAP eszköz szerint használható például phising típusú támadásokra.
 Ezen túl a sztring forma hibát is kisavítottuk, így a módosításaink után a ZAP-ben kapott riasztások száma és legnagyobb súlyossága lecsökkent, mint az az alábbi ábrán látható.
+
 ![Az ZAP kimenete a módosítások után](https://github.com/evgyom/szg_bizt_hf/blob/caffstore/figures/zap_after.png)
 
