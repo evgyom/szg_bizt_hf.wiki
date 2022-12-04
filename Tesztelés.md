@@ -1,19 +1,6 @@
 A tervezési fázisban elkészített tesztelési tervet az itt leírt módon valósítottuk meg.
 _(Mivel az eredeti tervtől eltérően a felhasználói felület nem Android, hanem Flask alapon valósult meg, az eredeti tervben az Androidra vonatkozó részeket nem szemléltetjük.)_
 
-## Input fuzzing
-
-
-Az alábbi táblázat mutatja az egyes iterációk részleteit. Az első két iteráció részletei hiányosak. 
-
-| Idő     | Total execs | uniq. crashes | cycles done | total paths | komment |
-|---      |---          |---            |---          |     ---     |   ---   |
-| 30 perc | ~ 1 M       | 6             |             |             | signed változó túcsordult és a buffer méret ellenőrzés elbukott. javítva. | 
-| 15 perc | ~ 500 k     | 4             |             |             | unsigned változóból kivonás. túlcsordult. javítva. |
-| 15 perc | 607 k       | 0             | 0           | 93          | itt minden rendben | 
-
-
-
 # Unit tesztek, funkcionális tesztelés
 
 ## C Parser
@@ -89,6 +76,14 @@ A kiválasztott cppcheck nevű eszköz segítségével néhány tipikus hibát �
 ### American Fuzzy Lop tool (C Parser)
 
 Az AFL fuzzerrel több iterációban végeztünk fuzzolást és bugfixelést. Bemenetnek egy majdnem egész CIFF-et tartalmazó, 1 MB méretűre vágott CAFF fájl szolgált (1 MB az engedélyezett maximális). A fuzzolást az `afl_start.sh ` script indítja, ami definiálja a fordítást is. A konkrét, hibát adó bemenetek az `afl_test/past_crashes` mappában találhatók. A fájl nagy mérete miatt, és a CIFF lezáratlansága miatt azonban ez a teszt nem teljes értékű. 
+
+Az alábbi táblázat mutatja az egyes iterációk részleteit. Az első két iteráció részletei hiányosak. 
+
+| Idő     | Total execs | uniq. crashes | cycles done | total paths | komment |
+|---      |---          |---            |---          |     ---     |   ---   |
+| 30 perc | ~ 1 M       | 6             |             |             | signed változó túcsordult és a buffer méret ellenőrzés elbukott. javítva. | 
+| 15 perc | ~ 500 k     | 4             |             |             | unsigned változóból kivonás. túlcsordult. javítva. |
+| 15 perc | 607 k       | 0             | 0           | 93          | itt minden rendben | 
 
 ### Zed Attack Proxy pentest tool (ZAP)
 
